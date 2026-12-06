@@ -129,6 +129,8 @@
   font: 600 0.95rem/1 var(--body); cursor: pointer;
 }
 .video-play svg { width: 14px; height: 14px; }
+/* The Play button needs JavaScript; without it, it is not offered (the thumbnail stays) */
+html:not(.js) .video-play { display: none; }
 
 /* Game link: one line on inner pages (About, Projects; B2) */
 .game-link { border-top: 1px solid var(--rule); padding: var(--s-6) 0; }
