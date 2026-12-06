@@ -30,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     iframe.src = frame.dataset.src;
     iframe.title = frame.dataset.title;
     iframe.allow = "fullscreen; gamepad; autoplay";
-    iframe.setAttribute("allowfullscreen", "");
     frame.append(iframe);
   }
 
