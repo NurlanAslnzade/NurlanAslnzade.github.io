@@ -1,26 +1,12 @@
 /* =====================================================================
    home.css - Home page (Contour, M4). Loaded after motion.css.
    Ported from prototypes/contour-home.html + contour/contour.css.
-   Sections: 1 content base · 2 hero · 3 path · 4 selected work
-             5 game band · 6 contact · 7 responsive
+   Sections: 1 hero · 2 selected work · 3 game band · 4 contact · 5 responsive
+   Shared blocks (content base, sections, path, video) live in components.css.
    Hero motion (descent draw, photo arrival) lives in motion.css §2.
    ===================================================================== */
 
-/* ---------- 1. Content base for Contour pages ----------
-   :where() keeps these at element specificity so the classes below win.
-   The same small block opens about.css and projects.css. */
-:where(.contour-main) p { color: var(--ink); line-height: inherit; }
-:where(.contour-main) :is(h1, h2, h3) { line-height: 1.12; letter-spacing: -0.015em; }
-:where(.contour-main) a:where(:not(.btn)) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-
-.section { padding: var(--section) 0; border-top: 1px solid var(--rule); }
-.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(var(--s-5), 5vw, var(--s-8)); }
-.section-title { font-size: var(--t-h2); font-weight: 700; margin-bottom: var(--s-3); }
-.section-sub { color: var(--muted); max-width: 34ch; }
-.contour-main .meta { color: var(--muted); }
-.contour-main .stack { color: var(--muted); font-size: 0.95rem; }
-
-/* ---------- 2. Hero ---------- */
+/* ---------- 1. Hero ---------- */
 .hero { position: relative; overflow: hidden; }
 .hero-field {
   position: absolute; top: 0; bottom: 0; left: 28%; right: 0;
@@ -43,40 +29,13 @@
 .c-descent { fill: none; stroke: var(--marker); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .c-start { fill: var(--marker); }
 
-/* Photo slot without JavaScript: until profile.jpg exists, a broken image's alt text
-   would print over the initials. Hide that text; a real photo still covers the fallback. */
-.photo img { color: transparent; font-size: 0; }
-
-/* ---------- 3. The path so far (a real sequence) ---------- */
-.path { list-style: none; position: relative; }
-.path::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--marker); }
-.path > li { position: relative; padding: 0 0 var(--s-6) 40px; }
-.path > li:last-child { padding-bottom: 0; }
-.path > li::before {
-  content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--bg); border: 3px solid var(--marker);
-}
-.path > li.now::before { background: var(--marker); }
-.path > li.aim::before { border-style: dashed; }
-.path h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: var(--s-1); }
-.path .meta { margin-bottom: var(--s-2); }
-.path p { max-width: var(--measure); }
-
-/* ---------- 4. Selected work ---------- */
+/* ---------- 2. Selected work ---------- */
 .work-head { margin-bottom: var(--s-7); }
 .work-head .section-sub { max-width: 52ch; }
 .feature {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(var(--s-5), 3vw, var(--s-7)); align-items: center; margin-bottom: var(--s-7);
 }
-.video-slot { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--band-bg); aspect-ratio: 16 / 9; }
-.video-slot img, .video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-.video-play {
-  position: absolute; left: var(--s-4); bottom: var(--s-4); display: inline-flex; gap: var(--s-2); align-items: center; min-height: 40px;
-  background: var(--surface); color: var(--ink); padding: var(--s-2) var(--s-4); border-radius: 999px; border: 0;
-  font: 600 0.95rem/1 var(--body); cursor: pointer;
-}
-.video-play svg { width: 14px; height: 14px; }
 .feature h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; margin-bottom: var(--s-2); }
 .feature .sub-meta { margin-bottom: var(--s-4); }
 .feature p { max-width: 52ch; margin-bottom: var(--s-4); }
@@ -90,7 +49,7 @@
 .contour-main .rows p { color: var(--muted); }
 .more { margin-top: var(--s-6); }
 
-/* ---------- 5. Game band (Home only, decision B2) ---------- */
+/* ---------- 3. Game band (Home only, decision B2) ---------- */
 .band { position: relative; overflow: hidden; background: var(--band-bg); color: var(--band-ink); }
 .band svg.band-field { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .band svg.band-field .c-lines { stroke: var(--band-contour); }
@@ -106,7 +65,7 @@
   .band .btn-band:hover { background: color-mix(in srgb, var(--band-accent) 85%, #FFFFFF); }
 }
 
-/* ---------- 6. Contact ---------- */
+/* ---------- 4. Contact ---------- */
 .section-contact { border-top: 0; }
 .contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-5); align-items: end; }
 .contact .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
@@ -115,7 +74,7 @@
   text-decoration-color: var(--marker); text-decoration-thickness: 3px; text-underline-offset: 6px; overflow-wrap: anywhere;
 }
 
-/* ---------- 7. Responsive ---------- */
+/* ---------- 5. Responsive ---------- */
 @media (max-width: 1000px) {
   .hero-field {
     position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 300px; margin: 0;
