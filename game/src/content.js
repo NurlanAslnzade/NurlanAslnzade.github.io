@@ -13,7 +13,7 @@ export const PROFILE = {
 export const CONTACT = [
   { label: "GitHub", href: "https://github.com/NurlanAslnzade" },
   { label: "LinkedIn", href: "https://linkedin.com/in/nurlanaslanzada/" },
-  { label: "Source code of this site", href: "https://github.com/NurlanAslnzade/personal-portfolio" },
+  { label: "Source code of this site", href: "https://github.com/NurlanAslnzade/NurlanAslnzade.github.io" },
 ];
 
 // Resume items (collectibles) and signs, keyed by id.
