@@ -4,8 +4,8 @@
  * 1 profile photo fallback · 2 contour plots · 3 hero once per visit
  * 4 scroll reveal · 5 click-to-load video
  *
- * Each part only acts on elements that exist, so pages adopt them as they
- * migrate (M4–M7). Theme and menu live in theme.js and nav.js.
+ * Each part only acts on elements that exist on the current page.
+ * Theme and menu live in theme.js and nav.js.
  * Nothing here touches the résumé game.
  */
 (function () {
@@ -87,7 +87,7 @@
      motion is reduced. Elements already on screen at load never animate. */
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
     var GROUPS = ".path, .rows, .ml-grid, .kit";
-    var SINGLES = ".split > div:first-child, .group-head, .feature, .course-feature, .soon-line, .band .wrap, .contact";
+    var SINGLES = ".split > div:first-child, .group-head, .feature, .course-feature, .band .wrap, .contact";
     var DELAYS = [0, 90, 180, 260, 330, 390, 440];
     var REVEAL_MS = 850; /* matches --reveal */
     var items = [];
