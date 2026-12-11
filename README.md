@@ -1,123 +1,161 @@
-# Personal Portfolio & Gamified Resume
+# Nurlan Aslanzade — personal portfolio
 
-**Author:** Nurlan Aslanzade  
-**Academic Affiliation:** BSc in Computer Science, ADA University (2026–2030)  
-**Course:** SITE 1101 Introduction to Information Systems  
-**Live Demo:** GitHub Pages *(Deployment planned in Milestone 5)*  
+Personal portfolio and resume of Nurlan Aslanzade, a Computer Science student at ADA University, built for the course **SITE 1101: Principles of Information Systems** at ADA University.
 
----
+- Live site: https://nurlanaslnzade.github.io/
+- Repository: https://github.com/NurlanAslnzade/NurlanAslnzade.github.io
 
-## 1. Project Overview
+## Pages
 
-This repository contains the source code for my personal portfolio website, engineered to fulfill the requirements of the **SITE 1101** university course, including an interactive gamified resume feature ("Neural Path") targeting the optional 10% bonus criterion.
+| Page | File | Contents |
+|---|---|---|
+| Home | `index.html` | Introduction with a gradient-descent contour plot, "The path so far" (education timeline), "Selected work" (SITE 1101 Project 1 and two machine learning projects), a link to the resume game, and contact links. |
+| About | `about.html` | Education timeline with scholarships and scores, and skills. |
+| Projects | `projects.html` | SITE 1101 coursework and independent machine learning work (see below). |
+| Resume | `resume-game.html` | Two views: **Conventional CV** (Summary, Education, Projects, Skills) with a "Print or save as PDF" button, and **Playable game**. `resume-game.html#game` opens the game view directly. |
 
-The website is architected according to modern frontend standards:
-- **Zero build steps or third-party dependencies:** 100% vanilla HTML5, modern CSS3, and ES6+ JavaScript.
-- **Hybrid Data Architecture:** Accessible static HTML baseline coupled with modular ES6 data stores (`assets/js/data/`).
-- **Accessibility & Dual-Mode Viewing:** Features an accessible conventional printable CV with print stylesheet optimization, alongside an interactive milestone explorer.
-- **Strict Factual Accuracy:** Contains only verified academic records, scholarship distinctions, and genuine project descriptions without fabricated metrics or inflated claims.
+### Projects page
 
----
+SITE 1101 coursework (Team 41), each entry with a video:
 
-## 2. Hybrid Data Architecture & Consistency Protocol
+- Team 41 Project 1: How does hardware works? Construction of NOT, AND, OR & XOR gates — NOT, AND, OR and XOR logic gates built from electronic components.
+- Team 41 Project 2: Hour of Code (Hour of AI)
+- Team 41 Project 3: EV3 Line Follower Robot
 
-To balance academic grading requirements, search accessibility, and interactive extensibility, this project implements a **Hybrid Data Architecture**:
+Independent machine learning work: Sign Language Computer Vision, Loan Default Prediction, House Price Prediction, Data Analysis and Visualization.
 
-1. **Static HTML as the Accessible Baseline:**
-   - Core biographical, educational, and honor records are embedded directly in semantic HTML across `index.html`, `about.html`, and `resume-game.html`.
-   - This ensures instant first contentful paint (FCP), zero hydration lag, full search engine indexability, and 100% readability even if JavaScript is disabled or blocked.
+## Features
 
-2. **Canonical Data Stores (`profile-data.js` and `projects-data.js`):**
-   - `assets/js/data/profile-data.js` acts as the single source of truth for structured profile metadata, education, verified skills, and interactive Neural Path milestone nodes.
-   - It is actively consumed by `assets/js/resume.js` to hydrate and inspect milestones in the Neural Path engine.
-   - `assets/js/data/projects-data.js` is dynamically consumed by `assets/js/projects.js` to render and filter project cards.
+- **Light and dark theme.** Light by default. A choice made with the theme button is stored in `localStorage` and applied by a small inline script in each page's `<head>` before the first paint, so a saved dark theme does not flash light first.
+- **Page transitions.** Cross-document View Transitions (a short crossfade between pages, header kept still). This is progressive enhancement: it works in Chromium 126+ and Safari 18.2+ over http(s); other browsers navigate normally.
+- **Reduced motion.** With `prefers-reduced-motion: reduce` there are no page transitions, scroll reveals or hover movement; colour changes stay.
+- **Keyboard.** A "Skip to main content" link, a visible focus ring, and a mobile menu that moves focus into the menu when opened and back to its button on Escape.
+- **Without JavaScript.** All text content is visible. The navigation links stay visible on small screens, the CV is shown, and controls that need JavaScript (theme button, CV/game switch, video Play buttons) are hidden. On the Projects page each video also has a "Watch on YouTube" link. The decorative contour plots are drawn by JavaScript and are left out. The game needs JavaScript and says so.
+- **Videos load on request.** A YouTube player (youtube-nocookie.com) is only created after the Play button is pressed; before that the page shows the video thumbnail.
+- **Printable CV.** `assets/css/print.css` prints only the conventional CV, whichever view is on screen.
+- **Resume game.** A side-scrolling platformer in `game/`, shown inside the Resume page in an iframe that is created only when the game view opens. The player character, NURLAN, runs through four worlds — Heydar Aliyev Lyceum, ADA University, an AI & ML Lab and a stadium — collecting resume items, and the game ends with a penalty kick. All text in the game is taken from the site's pages (`game/src/content.js`). Controls: arrow keys or A/D to move, Space/W/Up to jump, E/Enter to interact, Escape/P to pause; on-screen touch buttons and a gamepad also work. Progress is kept in `localStorage`. Sound is synthesised in the browser and off by default. The game can also be opened on its own at `game/index.html`.
 
-3. **Consistency Maintenance Protocol:**
-   - Any future modifications to personal credentials, contact endpoints, or educational milestones must originate in `profile-data.js`.
-   - The static HTML views mirror these canonical fields. In testing phases, automated DOM consistency checks verify that static text nodes align with the canonical data store.
+## Technology
 
----
+- HTML, CSS and JavaScript (ES modules), no framework, no build step, no npm.
+- Fonts: Bricolage Grotesque (headings) and Instrument Sans (body text), loaded from Google Fonts.
+- Game: Phaser 3.90.0, vendored as a single file at `game/lib/phaser.min.js` (MIT licence).
+- Hosting: GitHub Pages from the `main` branch; `.nojekyll` turns off the Jekyll build.
 
-## 3. Repository Directory Structure
+## Repository structure
+
+Tracked files only; game asset folders are collapsed.
 
 ```text
-personal-portfolio/
-├── index.html                   # Home page (Hero, academic overview, focus areas)
-├── about.html                   # About page (Education, scholarships, honors, skills)
-├── projects.html                # Projects gallery (Category filtering, modular cards)
-├── resume-game.html             # Resume page (Conventional printable CV + Neural Path foundation)
-│
+NurlanAslnzade.github.io/
 ├── assets/
 │   ├── css/
-│   │   ├── variables.css        # Design tokens: palette, fluid typography, spacing
-│   │   ├── reset.css            # Modern CSS reset and baseline resets
-│   │   ├── global.css           # Layout shell, header, nav, footer, skip link
-│   │   ├── components.css       # Buttons, cards, badges, section headers, notices
-│   │   ├── responsive.css       # Responsive breakpoints, media queries, mobile drawer
-│   │   └── print.css            # Print stylesheet for CV / PDF export
-│   │
-│   ├── js/
-│   │   ├── core/
-│   │   │   ├── nav.js           # Mobile drawer navigation & active link detection
-│   │   │   └── theme.js         # Dark/light theme engine with localStorage sync
-│   │   ├── data/
-│   │   │   ├── profile-data.js  # Canonical data store for personal, academic, & Neural Path data
-│   │   │   └── projects-data.js # Modular project catalog (SITE 1101 items kept modular/hidden)
-│   │   ├── main.js              # Global app orchestrator
-│   │   ├── projects.js          # Dynamic projects gallery renderer & category filter
-│   │   └── resume.js            # Dual-mode resume switcher & milestone inspector
-│   │
-│   └── images/
-│       ├── icons/               # Directory for SVG icons
-│       ├── projects/            # Directory for screenshots
-│       └── placeholders/        # Directory for fallback graphics
-│
+│   │   ├── pages/
+│   │   │   ├── about.css
+│   │   │   ├── home.css
+│   │   │   ├── projects.css
+│   │   │   └── resume.css
+│   │   ├── components.css
+│   │   ├── global.css
+│   │   ├── motion.css
+│   │   ├── print.css
+│   │   ├── reset.css
+│   │   ├── responsive.css
+│   │   └── variables.css
+│   ├── images/
+│   │   └── favicon.svg
+│   └── js/
+│       ├── core/
+│       │   ├── contour.js
+│       │   ├── nav.js
+│       │   └── theme.js
+│       ├── main.js
+│       └── resume.js
 ├── docs/
-│   └── ai-conversation-log.md   # Chronological AI pair-programming transcripts for university audit
-│
-├── .gitignore                   # Standard OS & editor exclusions
-└── README.md                    # Project documentation & assignment rubric mapping
+│   └── ai-conversation-log.md
+├── game/
+│   ├── assets/
+│   │   ├── fx/  (3 files)
+│   │   ├── keeper/  (4 files)
+│   │   ├── layers/  (11 files)
+│   │   ├── props/  (16 files)
+│   │   ├── character.json
+│   │   └── character.webp
+│   ├── lib/
+│   │   ├── LICENSE-phaser.txt
+│   │   └── phaser.min.js
+│   ├── raw-assets/  (18 files)
+│   ├── src/
+│   │   ├── scenes/
+│   │   │   ├── Boot.js
+│   │   │   ├── Penalty.js
+│   │   │   ├── Preload.js
+│   │   │   ├── UI.js
+│   │   │   ├── Victory.js
+│   │   │   └── World.js
+│   │   ├── audio.js
+│   │   ├── config.js
+│   │   ├── content.js
+│   │   ├── hud.js
+│   │   ├── input.js
+│   │   ├── main.js
+│   │   ├── particles.js
+│   │   ├── stadium.js
+│   │   ├── storage.js
+│   │   └── view.js
+│   ├── tools/
+│   │   └── process.py
+│   ├── game.css
+│   └── index.html
+├── .gitignore
+├── .nojekyll
+├── about.html
+├── index.html
+├── projects.html
+├── README.md
+└── resume-game.html
 ```
 
----
+| Path | Role |
+|---|---|
+| `assets/css/variables.css` | Design tokens for the light and dark themes |
+| `assets/css/components.css` | Buttons, chips, the photo slot and the blocks shared by the pages |
+| `assets/css/motion.css` | Page transitions, scroll reveal, focus ring, reduced-motion rules |
+| `assets/css/pages/*.css` | One stylesheet per page |
+| `assets/js/core/theme.js`, `nav.js` | Theme button and mobile menu |
+| `assets/js/core/contour.js` | Contour plots, scroll reveal and click-to-load videos |
+| `assets/js/resume.js` | CV/game view switch, `#game` link and print button |
+| `game/raw-assets/` | Source artwork for the game |
+| `game/tools/process.py` | Turns `raw-assets/` into the files in `game/assets/` |
 
-## 4. Assignment Criteria Mapping
+## Running locally
 
-| Rubric Requirement | Implementation Location | Status |
-| :--- | :--- | :--- |
-| **Multi-Page Architecture** | `index.html`, `about.html`, `projects.html`, `resume-game.html` | ✅ Scaffolded |
-| **Responsive Design** | `assets/css/responsive.css` (Mobile drawer, fluid clamp typography, CSS Grid) | ✅ Active |
-| **Design Tokens & Theme** | `assets/css/variables.css` & `assets/js/core/theme.js` (Dark & Light mode) | ✅ Active |
-| **SITE 1101 Coursework** | `assets/js/data/projects-data.js` (Modular entries; hidden until verified) | ⏳ Modular (Pending user details) |
-| **Gamified Resume (10% Bonus)** | `resume-game.html` & `assets/js/resume.js` ("Neural Path" milestone foundation) | 🟡 Foundation Ready (Interactive polish in M4) |
-| **Accessible Conventional CV** | `resume-game.html` & `assets/css/print.css` (Print-ready, screen-reader semantic) | ✅ Fully Available |
-| **AI Transparency & Audit** | `docs/ai-conversation-log.md` (Verbatim transcript of planning & review) | ✅ Maintained |
+Serve the site over http rather than opening the files directly: the scripts are ES modules, which browsers such as Chrome do not load from `file://` pages, and page transitions only work over http(s).
 
----
-
-## 5. Local Development & Preview Instructions
-
-Because this project is built entirely with vanilla web standards and native ES6 modules, no build tools or package installations (`npm`, `yarn`) are required.
-
-To run locally with any static web server:
-
-### Option A: Python Built-in HTTP Server (Recommended)
-Run the following command in the project root:
-```bash
+```sh
 python -m http.server 8000
 ```
-Then navigate to: `http://localhost:8000`
 
-### Option B: VS Code Live Server
-1. Open this repository folder in VS Code.
-2. Right-click `index.html` and select **"Open with Live Server"**.
+Then open http://localhost:8000/. Any other static file server works too. Page transitions additionally need Chrome or Edge 126+ or Safari 18.2+.
 
----
+To regenerate the game assets from `game/raw-assets/` (needs Python with Pillow, NumPy and SciPy):
 
-## 6. Development Roadmap
+```sh
+python game/tools/process.py
+```
 
-- [x] **Milestone 1:** Architecture setup, design tokens, responsive navigation shell, hybrid data modules, and conventional resume foundation.
-- [ ] **Milestone 2:** Semantic content page enrichment, verified media integration, and accessibility checks.
-- [ ] **Milestone 3:** Projects gallery enhancements, modal previews, and SITE 1101 coursework verification.
-- [ ] **Milestone 4:** Neural Path interactive experience polish (keyboard traversal, visual connectors, progression tracker).
-- [ ] **Milestone 5:** Cross-device testing, accessibility audits, and GitHub Pages deployment.
+## Development process and use of AI
+
+- **Antigravity.** The first part of the project was planned and built with Google Antigravity. That conversation is in `docs/ai-conversation-log.md` (Turns 1–101). Turns 14–59 and 62–64 are summarised there rather than reproduced word for word, and the log's header uses an earlier, incorrect course name; the file is kept as it was exported.
+- **Claude Code.** The work then continued with Claude Code in milestones, each following the same steps: a read-only audit, isolated prototypes, my approval, implementation, and verification (screenshots at several widths in both themes, console and interaction checks). The current design ("Contour"), the Projects entries and the code cleanup were done this way. From commit `ae2e616` on, commits were made with Claude Code and carry a `Co-Authored-By: Claude` line. The first commits were made before Claude Code was used.
+- **Game.** The earlier resume game was removed and replaced by the current Phaser game, built with Claude Code (see the commits "chore: remove old Algorithm Odyssey game" and "feat(game): add new 2.5D resume game (Phaser) with asset pipeline"). I generated the game artwork with Google Nano Banana Pro; `game/tools/process.py` (Python with Pillow, NumPy and SciPy) removes the green backgrounds, builds the character sprite sheet and cuts the props.
+
+## Credits and licences
+
+- Fonts: Bricolage Grotesque and Instrument Sans, served by Google Fonts under the SIL Open Font License 1.1.
+- Phaser 3.90.0 (https://phaser.io), MIT licence: see `game/lib/LICENSE-phaser.txt`.
+- Project videos are hosted on YouTube.
+
+## Known limitations
+
+- The profile photo (`assets/images/profile.jpg`) has not been added yet; until it is, Home and About show initials, and the browser logs a 404 for that file.
