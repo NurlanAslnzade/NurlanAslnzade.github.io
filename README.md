@@ -19,8 +19,8 @@ Personal portfolio and resume of Nurlan Aslanzade, a Computer Science student at
 SITE 1101 coursework (Team 41), each entry with a video:
 
 - Team 41 Project 1: How does hardware works? Construction of NOT, AND, OR & XOR gates — NOT, AND, OR and XOR logic gates built from electronic components.
-- Team 41 Project 2: Hour of Code (Hour of AI)
-- Team 41 Project 3: EV3 Line Follower Robot
+- Team 41 Project 2: Hour of Code (Hour of AI) — We went to Həbib Babayev School No. 1 in Oğuz and taught the students a lesson for Hour of Code (Hour of AI). We showed them BUG AI, told them about ADA University, and at the end gave them their certificates.
+- Team 41 Project 3: EV3 Line Follower Robot — We wrote line-following code for a LEGO MINDSTORMS EV3 robot and tested it in the ADA lab. The robot calibrates its colour sensor on the black line and the surface, uses a PD controller to stay on the line in sharp turns, and turns through different angles to find the line again if it loses it.
 
 Independent machine learning work: Sign Language Computer Vision, Loan Default Prediction, House Price Prediction, Data Analysis and Visualization.
 
@@ -72,7 +72,7 @@ NurlanAslnzade.github.io/
 │       ├── main.js
 │       └── resume.js
 ├── docs/
-│   └── ai-conversation-log.md
+│   └── ai-chat-full.md
 ├── game/
 │   ├── assets/
 │   │   ├── fx/  (3 files)
@@ -146,7 +146,7 @@ python game/tools/process.py
 
 ## Development process and use of AI
 
-- **Antigravity.** The first part of the project was planned and built with Google Antigravity. That conversation is in `docs/ai-conversation-log.md` (Turns 1–101). Turns 14–59 and 62–64 are summarised there rather than reproduced word for word, and the log's header uses an earlier, incorrect course name; the file is kept as it was exported.
+- **Antigravity.** The first part of the project was planned and built with Google Antigravity. The full chat, Antigravity and then Claude Code, is in `docs/ai-chat-full.md`, built from the original transcripts. It replaces an earlier, partial export, which remains in the Git history.
 - **Claude Code.** The work then continued with Claude Code in milestones, each following the same steps: a read-only audit, isolated prototypes, my approval, implementation, and verification (screenshots at several widths in both themes, console and interaction checks). The current design ("Contour"), the Projects entries and the code cleanup were done this way. From commit `ae2e616` on, commits were made with Claude Code and carry a `Co-Authored-By: Claude` line. The first commits were made before Claude Code was used.
 - **Game.** The earlier resume game was removed and replaced by the current Phaser game, built with Claude Code (see the commits "chore: remove old Algorithm Odyssey game" and "feat(game): add new 2.5D resume game (Phaser) with asset pipeline"). I generated the game artwork with Google Nano Banana Pro; `game/tools/process.py` (Python with Pillow, NumPy and SciPy) removes the green backgrounds, builds the character sprite sheet and cuts the props.
 
