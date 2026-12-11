@@ -63,7 +63,8 @@ NurlanAslnzade.github.io/
 │   │   ├── responsive.css
 │   │   └── variables.css
 │   ├── images/
-│   │   └── favicon.svg
+│   │   ├── favicon.svg
+│   │   └── profile.webp
 │   └── js/
 │       ├── core/
 │       │   ├── contour.js
@@ -155,7 +156,3 @@ python game/tools/process.py
 - Fonts: Bricolage Grotesque and Instrument Sans, served by Google Fonts under the SIL Open Font License 1.1.
 - Phaser 3.90.0 (https://phaser.io), MIT licence: see `game/lib/LICENSE-phaser.txt`.
 - Project videos are hosted on YouTube.
-
-## Known limitations
-
-- The profile photo (`assets/images/profile.jpg`) has not been added yet; until it is, Home and About show initials, and the browser logs a 404 for that file.
