@@ -14,7 +14,10 @@
   mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
 }
 .hero-field svg { width: 100%; height: 100%; display: block; max-width: none; }
-.hero-photo { position: absolute; left: 70.8%; top: 51.3%; transform: translate(-50%, -50%); }
+/* The descent ends at (1, 1), i.e. 70.8% / 51.3% of the field. The blob is shifted so that point
+   sits just inside its lower-left edge: the path runs into the blob, clear of the face and neck. */
+.hero-photo { position: absolute; left: 70.8%; top: 51.3%; transform: translate(-24%, -74%); }
+.hero .photo { --size: 236px; }
 .hero-body { position: relative; padding: clamp(var(--s-7), 9vw, var(--s-10)) 0; max-width: 620px; }
 .hero .where { color: var(--muted); margin-bottom: var(--s-4); }
 .hero h1 {
@@ -81,11 +84,11 @@
     -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
     mask-image: linear-gradient(180deg, #000 70%, transparent);
   }
-  .hero .photo { --size: 128px; }
+  .hero .photo { --size: 156px; }
 }
 @media (max-width: 720px) {
   .hero-field { height: 200px; }               /* A2: shorter mobile hero */
-  .hero .photo { --size: 104px; }
+  .hero .photo { --size: 132px; }
   .hero-body { padding-top: var(--s-4); }
   .split, .feature { grid-template-columns: minmax(0, 1fr); }
   .rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }

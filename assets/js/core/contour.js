@@ -13,7 +13,7 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* 1. Profile photo: fall back to initials until assets/images/profile.jpg exists */
+  /* 1. Profile photo: fall back to initials if assets/images/profile.webp fails to load */
   document.querySelectorAll("img[data-photo]").forEach(function (img) {
     function hide() { img.remove(); }
     if (img.complete && img.naturalWidth === 0) hide(); else img.addEventListener("error", hide);

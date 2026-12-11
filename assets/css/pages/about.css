@@ -10,7 +10,7 @@
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(var(--s-5), 5vw, var(--s-8)); align-items: center;
 }
-.about-head .photo { --size: 200px; }
+.about-head .photo { --size: 216px; margin-bottom: 18px; }  /* room for the chin below the blob */
 .about-head h1 { margin-bottom: var(--s-2); }
 .contour-main .about-head .where { color: var(--muted); margin-bottom: var(--s-4); }
 
@@ -28,6 +28,6 @@
 @media (max-width: 720px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .about-head .wrap { grid-template-columns: minmax(0, 1fr); }
-  .about-head .photo { --size: 144px; }
+  .about-head .photo { --size: 168px; }
   .kit { grid-template-columns: minmax(0, 1fr); }
 }

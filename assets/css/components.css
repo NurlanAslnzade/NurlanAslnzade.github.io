@@ -65,25 +65,29 @@
 }
 .chip.done::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--marker); }
 
-/* Profile photo slot: assets/images/profile.jpg over an initials fallback */
+/* Profile photo: the transparent cut-out assets/images/profile.webp on an organic blob
+   (our own SVG shape, path-marker colour), over an initials fallback.
+   --size is the blob's square; the head is centred on it and the chin drops slightly below. */
 .photo {
   --size: 176px;
   position: relative;
   width: var(--size);
   height: var(--size);
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--surface);
-  border: 3px solid var(--marker);
-  box-shadow: 0 0 0 8px var(--bg);
   flex: none;
 }
-.photo .fallback { position: absolute; inset: 0; display: grid; place-items: center; background: var(--surface); }
-.photo .fallback span { font: 800 calc(var(--size) * 0.3)/1 var(--display); color: var(--accent); letter-spacing: -0.03em; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo .blob { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; fill: var(--marker); }
+.photo .fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.photo .fallback span { font: 800 calc(var(--size) * 0.3)/1 var(--display); color: var(--bg); letter-spacing: -0.03em; }
+/* The cut-out's hard bottom edge under the neck fades into the page */
+.photo img {
+  position: absolute; left: 50%; top: 12%; width: 64%; height: auto; aspect-ratio: 586 / 900;
+  transform: translateX(-50%); object-fit: contain;
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 86%, transparent 99%);
+}
 
-/* Photo slot without JavaScript: until profile.jpg exists, a broken image's alt text
-   would print over the initials. Hide that text; a real photo still covers the fallback. */
+/* Photo without JavaScript: if the image fails to load, its alt text would print over
+   the initials. Hide that text; the loaded photo covers the initials. */
 .photo img { color: transparent; font-size: 0; }
 
 /* ---------- Contour page blocks (shared by the page stylesheets) ----------
