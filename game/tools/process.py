@@ -1,4 +1,4 @@
-"""Asset pipeline for prototypes/game-v2.
+"""Asset pipeline for the resume game.
 
 Run from anywhere:  python tools/process.py   (paths are relative to the game folder;
 an optional argument overrides the game folder). Needs Pillow, NumPy and SciPy.
