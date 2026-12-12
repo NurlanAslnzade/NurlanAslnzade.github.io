@@ -17,6 +17,8 @@ This file contains the conversations between Nurlan Aslanzade and two AI assista
   - [Session 4: game commits and site polish](#claude-4)
   - [Session 5: repository rename, Projects 2 and 3, code cleanup](#claude-5)
   - [Session 6: move to a new computer, README and this file](#claude-6)
+  - [Session 7: profile photo and final checks](#claude-7)
+  - [Session 8: final update of this file and submission checks](#claude-8)
 
 ---
 
@@ -17263,7 +17265,7 @@ The copy folder is gone, and the Antigravity original is untouched. Step 2 is co
 
 ### Session 6: move to a new computer, README and this file
 
-*Source: Claude Code transcript `aa25bfc6`. 11 Dec 2026, 17:19 to 11 Dec 2026, 17:50. 5 messages from Nurlan Aslanzade, 7 from Claude. Still in progress when this file was built; it stops at the request that produced the file.*
+*Source: Claude Code transcript `aa25bfc6`. 11 Dec 2026, 17:19 to 11 Dec 2026, 18:12. 7 messages from Nurlan Aslanzade, 13 from Claude.*
 
 #### Nurlan Aslanzade · 11 Dec 2026, 17:19
 
@@ -17690,4 +17692,587 @@ Are you happy for me to build `docs/ai-chat-full.md` with this structure and the
 Additional requirements:
 1. In docs/ai-chat-full.md replace every email address with [removed: email] (course guidance advises not publishing email). Report how many were replaced. Also report whether any email address is visible on the website pages themselves (do not change the site).
 2. READ-ONLY check of projects.html against the assignment ("each project should have title, description, photos/screenshots"): for Project 1, 2, 3 and each ML card report whether it has a title, a description, and an image (photo/screenshot or video thumbnail visible without clicking). No changes.
+````
+
+#### Claude · 11 Dec 2026, 17:51
+
+````text
+You've set requirements for the file, so I'll build it with the proposed structure (local only, no commit). First I'm checking the message formats and the site.
+````
+
+#### Claude · 11 Dec 2026, 17:58
+
+````text
+The chat file is built at [docs/ai-chat-full.md](docs/ai-chat-full.md): 927 KB, not committed. I changed nothing else in the repo.
+
+## 1. Chat file and emails
+- **Replaced: 14 email addresses** (13 in the Antigravity part, 1 in the Claude Code part). A search of the finished file finds none left.
+- **Other removals:** 297 home-folder paths shortened, 3 copies of the Gemini link, and 3 private details.
+- **Checks:** Turns 1–102 are in order. All 108 Antigravity messages match the transcript apart from the removals. I didn't run that comparison on the Claude Code part.
+- **End point:** it stops at your last message, so later messages aren't included.
+
+**Missing conversation:** your 6 December session mentions a second Antigravity conversation (`08411934-…`), which isn't in the backup. I should have caught that in the audit. I noted it at the top of the file. If it's about this project, copy it from the old computer.
+
+**Your ADA email is on the website:**
+
+| Page | Visible as text | In an "Email" link |
+|---|---|---|
+| Home | Yes, contact section | Yes, contact section and footer |
+| Resume | Yes, in the CV | Yes, CV and footer |
+| About, Projects | No | Yes, footer |
+
+It also appears 7 times in `docs/ai-conversation-log.md`, which anyone can open on the live site.
+
+## 2. Projects page against the assignment
+
+| Project | Title | Description | Image visible without clicking |
+|---|---|---|---|
+| Project 1: logic gates | Yes | Yes | Yes, video thumbnail |
+| Project 2: Hour of Code | Yes | Yes | Yes, video thumbnail |
+| Project 3: EV3 robot | Yes | Yes | Yes, video thumbnail |
+| Sign Language Computer Vision | Yes | Yes | **No** |
+| Loan Default Prediction | Yes | Yes | **No** |
+| House Price Prediction | Yes | Yes | **No** |
+| Data Analysis and Visualization | Yes | Yes | **No** |
+
+All three coursework projects meet the requirement. If "each project" includes the ML cards, **those four fail on images** and need real screenshots from you.
+
+The coursework thumbnails load from YouTube, and two are weak evidence:
+- **Project 1:** shows AND, OR and NOT gates, but no XOR.
+- **Project 3:** shows three people in the lab, with no robot clearly visible.
+````
+
+#### Nurlan Aslanzade · 11 Dec 2026, 18:03
+
+````text
+1. In docs/ai-chat-full.md remove the note about the missing Antigravity conversation 08411934: it is NOT related to this project (my confirmation). Update build_chat_log.py so the note is not regenerated.
+2. Verify the Claude Code part like the Antigravity part: compare every rendered message with its .jsonl source (apart from documented removals); report counts and any mismatch.
+3. README.md: (a) replace every reference to docs/ai-conversation-log.md with docs/ai-chat-full.md and rewrite the Antigravity paragraph accordingly (the full chat, Antigravity + Claude Code, is in docs/ai-chat-full.md, built from the original transcripts; the earlier partial export was replaced and remains in git history); (b) add the one-line descriptions of Project 2 and Project 3 exactly as on projects.html; (c) update the repository tree (ai-chat-full.md instead of ai-conversation-log.md).
+4. Commit as THREE commits, no push:
+   - "docs: add full AI chat log built from original transcripts" (docs/ai-chat-full.md)
+   - "docs: remove partial Antigravity log (replaced by ai-chat-full.md)" (git rm docs/ai-conversation-log.md)
+   - "docs: update README for full chat log and project descriptions" (README.md)
+   Never stage CLAUDE.md, prototypes/, milestone1-gallery.html.
+Verify git diff --check, then show git log -5 --oneline and git status. Report, then stop.
+````
+
+#### Claude · 11 Dec 2026, 18:03
+
+````text
+There's no `build_chat_log.py`; the generator is `build.pl` in my scratchpad, so I'm updating that. The "Earlier log" line also has to change, since commit 2 removes the file it points to.
+````
+
+#### Claude · 11 Dec 2026, 18:08
+
+````text
+All 368 Claude Code messages match. Now the README edits and the three commits.
+````
+
+#### Claude · 11 Dec 2026, 18:08
+
+````text
+All three commits are made locally and nothing is pushed. **All 368 Claude Code messages match their sources, with no mismatches.**
+
+## 1. Antigravity note
+- The note about `08411934` is gone from the header of [docs/ai-chat-full.md](docs/ai-chat-full.md). Two Session 5 messages still mention it, because they are copied word for word.
+- There is no `build_chat_log.py`. The generator is a Perl script, which I updated so the note won't come back: `<home>\AppData\Local\Temp\claude\s\848132972155\scratchpad\build.pl`. That's a temporary folder, so the script may be lost unless it's copied somewhere permanent.
+- **One extra edit:** the "Earlier log" line now says the old log was replaced and remains in the Git history.
+
+## 2. Claude Code check
+I compared speaker, time, order and full text with the `.jsonl` files, allowing only the documented removals.
+
+| Session | Your messages | Claude's | Matched |
+|---|---|---|---|
+| 1 (`999a3c6c`) | 16 | 77 | 93 of 93 |
+| 2 (`43962dc9`) | 9 | 31 | 40 of 40 |
+| 3 (`ad5fa2cb`) | 10 | 100 | 110 of 110 |
+| 4 (`eac6882d`) | 3 | 17 | 20 of 20 |
+| 5 (`d4997da7`) | 16 | 77 | 93 of 93 |
+| 6 (this one, up to your 17:50 message) | 5 | 7 | 12 of 12 |
+
+After the rebuild, the Antigravity part still matches (108 of 108), and no email addresses remain in the file.
+
+## 3. README
+All three edits are in. The Project 2 and 3 descriptions on `projects.html` are short paragraphs, so I copied them in full.
+
+## 4. Commits
+`git diff --check` is clean for the README and the log removal. It flags 218 lines in the chat file: 217 with trailing spaces and one with a space before a tab. I left them because fixing them would change the word-for-word text.
+
+```text
+$ git log -5 --oneline
+51a1dd1 docs: update README for full chat log and project descriptions
+bdf3f92 docs: remove partial Antigravity log (replaced by ai-chat-full.md)
+6a37190 docs: add full AI chat log built from original transcripts
+b6bffa8 docs: rewrite README
+fa62a98 chore: add Phaser licence, ignore game/qa, fix pipeline docstring
+
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+nothing to commit, working tree clean
+```
+````
+
+#### Nurlan Aslanzade · 11 Dec 2026, 18:10
+
+````text
+1. Copy build.pl from the scratchpad to prototypes/tools/build_chat_log.pl (ignored folder). Add a line to prototypes/ENV-NOTES.md: what it does, how to run it (which perl — e.g. the one bundled with Git for Windows — and the exact command), inputs and output. Confirm the copy is byte-identical.
+2. PUSH authorized: `git push origin main`. Confirm up to date with origin/main.
+3. Live check (wait for Pages to rebuild, then check with cache-busting): https://nurlanaslnzade.github.io/docs/ai-chat-full.md returns 200; /docs/ai-conversation-log.md returns 404; the 4 pages still return 200.
+Report, then stop.
+````
+
+#### Claude · 11 Dec 2026, 18:12
+
+````text
+The new chat log is live, the old one is gone, and `main` is up to date with `origin/main`.
+
+**1. Script**
+- The copy at `prototypes/tools/build_chat_log.pl` is byte-identical to the original (`cmp` and SHA-256). Running it on the same inputs reproduces the committed `docs/ai-chat-full.md` exactly.
+- [ENV-NOTES.md](prototypes/ENV-NOTES.md) has a new "Chat log" section at line 47. It covers what the script does, the Perl to use (`C:\Program Files\Git\usr\bin\perl.exe`, included with Git for Windows), the exact command, and the inputs and output.
+- **If you re-run it:** the new file will also include the messages from this session sent since the committed version. The note says to write to a temporary file and compare before replacing the real one.
+
+**2. Push**
+- `b6bffa8..51a1dd1` pushed to `main`. Local and remote are both at `51a1dd1`, and the working tree is clean.
+
+**3. Live check (with cache-busting, after Pages rebuilt)**
+
+| Address | Status |
+|---|---|
+| `/docs/ai-chat-full.md` | 200, identical to the committed file |
+| `/docs/ai-conversation-log.md` | 404, as expected |
+| `/` and `/index.html` | 200 |
+| `/about.html` | 200 |
+| `/projects.html` | 200 |
+| `/resume-game.html` | 200 |
+````
+
+<a id="claude-7"></a>
+
+### Session 7: profile photo and final checks
+
+*Source: Claude Code transcript `d2b02bb3`. 12 Dec 2026, 01:12 to 12 Dec 2026, 02:43. 5 messages from Nurlan Aslanzade, 28 from Claude.*
+
+#### Nurlan Aslanzade · 12 Dec 2026, 01:12
+
+````text
+Read CLAUDE.md first. Context: HEAD should be 51a1dd1 (pushed); site live at https://nurlanaslnzade.github.io/; course 'SITE 1101: Principles of Information Systems'; full AI chat is docs/ai-chat-full.md, generated by prototypes/tools/build_chat_log.pl (see prototypes/ENV-NOTES.md); game changes need my approval.
+Remaining: profile photo, final text review, regenerate the chat log to include all sessions, final live check, submission.
+First: read-only status check (git status, git log -3 --oneline, up to date with origin?). Report, then stop.
+````
+
+#### Claude · 12 Dec 2026, 01:12
+
+````text
+The repo matches what you expected, and it's in sync with GitHub.
+
+- **Branch:** `main`
+- **HEAD:** `51a1dd1` docs: update README for full chat log and project descriptions
+- **Last 3 commits:**
+  - `51a1dd1` docs: update README for full chat log and project descriptions
+  - `bdf3f92` docs: remove partial Antigravity log (replaced by ai-chat-full.md)
+  - `6a37190` docs: add full AI chat log built from original transcripts
+- **Working tree:** clean. Nothing is modified, staged or untracked.
+- **Up to date with origin?** Yes. Local `HEAD` and `origin/main` are both `51a1dd1`, 0 commits ahead and 0 behind. A dry-run fetch found nothing new on the remote.
+- **Ignored files:** `CLAUDE.md`, `milestone1-gallery.html`, `prototypes/` and `.vscode/` are now listed in `.gitignore`, which is why they no longer show as untracked. They are still on disk and I haven't touched them.
+
+I only read Git state. I didn't modify any files or Git history, and I didn't stage, commit or push anything.
+
+Your remaining items are the profile photo, final text review, regenerating the chat log, a final live check and submission. Which one should I start?
+````
+
+#### Nurlan Aslanzade · 12 Dec 2026, 01:43
+
+````text
+Two files are in <home>\Downloads\: profile.webp (final profile photo — background removed, transparent, grayscale, head and neck only, 586×900, 83 KB) and profile-preview.jpg (reference of the intended look: cut-out on an amber blob).
+Copy profile.webp to assets/images/profile.webp and profile-preview.jpg to prototypes/photo/profile-preview.jpg. Do not edit the image.
+
+Then DESIGN PROTOTYPES in prototypes/photo/, no production changes yet, no commit:
+ A) current circle slot using profile.webp;
+ B) no circle crop: the cut-out sits on an organic blob drawn in CSS/SVG in the path-marker colour (light #B8700E / dark #F2B950, or a softer tint if needed), our own shape, as in the preview; the hero descent path must still visibly end at the photo; the neck's bottom edge should look natural.
+Show Home hero and About header (and Resume CV if it uses the photo) at 375 and 1280, light + dark. Alt text "Nurlan Aslanzade". List every place in the code that references profile.jpg (it must become profile.webp). Save screenshots in prototypes/photo/ and describe them. Then stop — I will choose.
+````
+
+#### Claude · 12 Dec 2026, 01:43
+
+````text
+No Python or Node on this computer, but Chrome is installed, so I'll screenshot with headless Chrome. First, a look at the two images.
+````
+
+#### Claude · 12 Dec 2026, 01:43
+
+````text
+The cut-out ends in a hard rounded edge under the neck, so option B needs a soft fade there. Next I'll read the production hero, the About header and the photo-slot code.
+````
+
+#### Claude · 12 Dec 2026, 01:44
+
+````text
+The Resume CV doesn't use the photo, so only Home and About are in scope. Let me check the hero motion rules before building the prototypes.
+````
+
+#### Claude · 12 Dec 2026, 01:44
+
+````text
+Option A is the production markup with only the source and alt text changed. Now the option B markup and stylesheet:
+````
+
+#### Claude · 12 Dec 2026, 01:46
+
+````text
+Both 375 renders are now correct. B's path runs into the blob's lower-left edge at both widths. Now the dark theme and About:
+````
+
+#### Claude · 12 Dec 2026, 01:46
+
+````text
+All 16 screenshots look right. I'll add a small side-by-side gallery page and confirm that nothing in production changed.
+````
+
+#### Claude · 12 Dec 2026, 01:46
+
+````text
+I copied both images and built prototypes A and B for Home and About. Nothing in production was changed and nothing was committed.
+
+**Files copied** (byte-identical to the originals; I checked the SHA-256 hashes):
+- `assets/images/profile.webp`: 586×900. It's 89,066 bytes on disk (about 87 KB), not the 83 KB you mentioned.
+- `prototypes/photo/profile-preview.jpg`
+
+**Prototypes** (in `prototypes/photo/`):
+- `index.html` puts every screenshot pair side by side and links the live prototype pages. Add `?theme=dark` to a page link for dark mode.
+- `option-a-index.html` and `option-a-about.html` are copies of the production Home and About with only the image source and alt text changed.
+- `option-b-index.html` and `option-b-about.html` use the same copies plus a blob and one override stylesheet, `option-b.css`.
+- The 16 screenshots are in `prototypes/photo/shots/`, named `{a|b}-{home|about}-{375|1280}-{light|dark}.png`.
+
+The Resume CV doesn't use the photo, so it isn't part of either option.
+
+## What the screenshots show
+
+**A: current circle slot**
+- **Home, 1280:** a 176px circle with an amber ring, and the descent path ends at its lower-left edge. The 586×900 portrait is cropped to fill the circle, so the top of the hair and the chin are cut off and only forehead to mouth shows.
+- **Home, 375:** a 104px circle at the right of the 200px plot; same crop.
+- **About:** a 200px circle at 1280 and 144px at 375, same crop. In dark mode the transparent corners show the dark navy surface colour.
+
+**B: cut-out on an amber blob**
+- **The blob:** our own SVG shape, filled with the path-marker colour (#B8700E light, #F2B950 dark). The head sits on it with the chin dropping slightly below, as in your reference.
+- **The neck:** the hard rounded cut under the neck fades out over the last 14% of the image, so the chin stays fully visible.
+- **The path:** on Home the blob is moved so the descent's endpoint sits just inside its lower-left edge. The amber path flows straight into the amber blob, clear of the face and neck.
+- **Sizes:** 236px on Home at 1280 and 132px at 375. About is 216px at 1280 and 168px at 375.
+- **Dark mode:** the brighter #F2B950 blob against the dark navy is louder but still reads well. I didn't think a softer tint was needed; tell me if you want one tried.
+
+## Every reference to profile.jpg
+
+**Deployed files that need to change for either option:**
+- [index.html:63](index.html#L63): `src`, plus the alt text change
+- [about.html:61](about.html#L61): `src`, plus the alt text change
+- [assets/css/components.css:68](assets/css/components.css#L68) and [:85](assets/css/components.css#L85): comments only
+- [assets/js/core/contour.js:16](assets/js/core/contour.js#L16): comment only; the fallback logic doesn't depend on the file name
+- [README.md:161](README.md#L161): still says the photo hasn't been added; this whole line needs rewriting
+
+**Not deployed:**
+- `CLAUDE.md:781` (ignored by Git).
+- Old prototypes: `concept-a/b/c.html`, `contour-home.html`, `contour-about.html`, `contour/contour.js`, `README-draft.md`.
+- Test scripts in `prototypes/tools/` (`fsenabled.py`, `iframewarn.py`, `m9cap.py`, `m9_commit2.py`, `m9_live.py`, `p23verify.py`, `playtext.py`). They ignore the old profile.jpg 404, and that filter becomes unnecessary once the photo exists.
+- `docs/ai-chat-full.md`: 43 mentions in the historical record. I'd leave these alone.
+
+## Testing and limits
+
+- Python and Node aren't installed on this computer, so I took the screenshots with headless Chrome over `file://`.
+- Headless Chrome won't render narrower than about 500px, so I rendered the 375 shots inside a 375px-wide frame and cropped them. My first 375 set was wrong for that reason and has been replaced.
+- I didn't check the browser console, keyboard focus or reduced motion. The screenshots show the hero after its animation has finished, not the animation itself.
+- B moves the blob with CSS `:has()`. In browsers without `:has()` (Firefox before 121), the blob centres on the path's end instead, which is still acceptable.
+
+**Git:** the only change is the untracked `assets/images/profile.webp`; `prototypes/` is ignored by Git.
+
+Which do you want: A or B, or B with changes (for example a softer dark-mode blob or different sizes)?
+````
+
+#### Nurlan Aslanzade · 12 Dec 2026, 01:55
+
+````text
+Decision: option B as prototyped (no softer tint needed unless contrast fails). Implement in production:
+1. index.html and about.html: src → assets/images/profile.webp, alt "Nurlan Aslanzade"; port the blob + option-b.css rules into the proper existing stylesheets (components.css / pages/home.css / pages/about.css — no new file unless justified), keeping the initials fallback for when the image fails to load. Update the comments in components.css and contour.js that mention profile.jpg.
+2. README.md: remove the "Known limitations" note about the missing photo; mention profile.webp if the tree lists images.
+3. Verify over HTTP (python -m http.server; if Python is still missing, tell me and stop): 4 pages at 320/375/768/1280, light + dark, no horizontal scroll, console has NO errors (the profile 404 must be gone), keyboard/focus, no-JS (photo still visible, layout ok), prefers-reduced-motion, page transitions, blob contrast in both themes. git diff --check.
+4. Commit (no push yet): "feat: add profile photo with blob backdrop" (assets/images/profile.webp + HTML/CSS/JS comment changes) and "docs: README photo note" (README.md). Never stage CLAUDE.md, prototypes/, milestone1-gallery.html.
+Report with git log -3 --oneline and git status, then stop.
+````
+
+#### Claude · 12 Dec 2026, 01:55
+
+````text
+Python is still not installed, so step 3 (HTTP verification) can't run, and you asked me to stop in that case. I'll do steps 1 and 2, then stop before verification and the commits.
+````
+
+#### Claude · 12 Dec 2026, 01:55
+
+````text
+Next, the per-page sizes and the Home offset:
+````
+
+#### Claude · 12 Dec 2026, 01:56
+
+````text
+The diff is as intended. Git printed line-ending warnings, so I'll check that I didn't change the files' line endings:
+````
+
+#### Claude · 12 Dec 2026, 01:56
+
+````text
+Line endings are unchanged: LF in both the index and the working copy, as before. The warnings come from the `core.autocrlf` setting. Now the README:
+````
+
+#### Claude · 12 Dec 2026, 01:56
+
+````text
+The "Known limitations" section has only this one item, so I'll remove the whole section and add the photo to the file tree.
+````
+
+#### Claude · 12 Dec 2026, 01:56
+
+````text
+I made the production changes for steps 1 and 2, then stopped. Python still isn't installed (`python` and `python3` both open the Microsoft Store shortcut), so I couldn't run the step 3 HTTP verification. I made no commits.
+
+**Step 1: photo with blob backdrop**
+- [index.html](index.html#L62-L64) and [about.html](about.html#L60-L62) now load `./assets/images/profile.webp` with alt text "Nurlan Aslanzade". Each has the blob SVG added (`aria-hidden`), and the initials fallback is still there.
+- [assets/css/components.css](assets/css/components.css#L68-L90): the circle styles are replaced by the option B rules, in place. Option B is the only photo style now, so I didn't keep a separate `.cutout` class. If the image fails, the initials show on the blob. The comments no longer mention `profile.jpg`.
+- [assets/css/pages/home.css](assets/css/pages/home.css#L17-L20): the blob is moved so the descent path enters it, as in the prototype. Sizes are 236/156/132px; the old rule wouldn't need `:has()`, and neither does this one.
+- [assets/css/pages/about.css](assets/css/pages/about.css#L13): sizes 216/168px, plus room for the chin below the blob.
+- [assets/js/core/contour.js:16](assets/js/core/contour.js#L16): comment only.
+- No new stylesheet.
+
+**Step 2: README**
+- `profile.webp` is added to the file tree.
+- The "Known limitations" section is removed. The photo note was its only item, so the heading went too.
+
+**Checks I could run without Python**
+- `git diff --check` passes.
+- No tracked file outside `docs/` still refers to `profile.jpg`.
+- Line endings are unchanged (still LF). The CRLF warnings Git prints come from your `core.autocrlf` setting.
+- Two quick screenshots over `file://` (Home and About, 1280, light) match the option B prototype.
+- **Not verified:** in the Home screenshot the intro paragraph wraps narrower than in the prototype. That text and its CSS weren't touched, so it's probably the web font loading late in a fresh headless browser, but the HTTP run needs to confirm it.
+
+**Still to do (steps 3 and 4)**
+- Steps 3 and 4 are all still open: HTTP checks at 4 pages × 320/375/768/1280 × light/dark, console errors, keyboard focus, no-JS, reduced motion, page transitions and blob contrast, then both commits.
+- For contrast, the blob is a graphic, so it only needs 3:1. The marker colours are already rated at 3.64:1 (light) and better in dark against the page background, but I haven't measured the blob itself.
+
+**Git status:** 7 tracked files modified (`README.md`, `about.html`, `components.css`, `pages/about.css`, `pages/home.css`, `contour.js`, `index.html`) and `assets/images/profile.webp` untracked. Nothing is staged, and HEAD is still `51a1dd1`.
+
+To continue, Python has to be installed first. Python 3.12 from python.org, with "Add to PATH" ticked, matches the 3.12.2 in `prototypes/ENV-NOTES.md`. The test scripts there also need `pip install websocket-client==1.9.0 pillow==11.1.0`. Once it's installed, tell me and I'll run step 3, then the two commits if it passes.
+````
+
+#### Nurlan Aslanzade · 12 Dec 2026, 02:05
+
+````text
+Python is installed now (3.12.10). Run: python -m pip install websocket-client==1.9.0 pillow==11.1.0
+Then do step 3 (full HTTP verification) and, if everything passes, step 4 (the two commits, no push) exactly as in my previous prompt. Also confirm the Home intro paragraph wraps the same as in the prototype once fonts are loaded. If anything fails, report and stop without committing.
+````
+
+#### Claude · 12 Dec 2026, 02:06
+
+````text
+Both packages installed. Next I'll read the existing capture script so I can reuse its browser plumbing.
+````
+
+#### Claude · 12 Dec 2026, 02:09
+
+````text
+The script hung waiting on images. The YouTube thumbnail is `loading="lazy"` and off screen, so it never loads. I'll add a timeout to that wait and rerun.
+````
+
+#### Claude · 12 Dec 2026, 02:09
+
+````text
+Ports 8774 and 9343 are free, so the server and Chrome from the failed run were stopped. Rerunning:
+````
+
+#### Claude · 12 Dec 2026, 02:21
+
+````text
+The full suite passes. I'll look at two screenshots myself before committing: the no-JS About page and About at 320 in dark.
+````
+
+#### Claude · 12 Dec 2026, 02:21
+
+````text
+Both look right; with JavaScript off the page shows the light theme, as it did before this change. Everything passed, so I'll make the two commits, staging only the named files.
+````
+
+#### Claude · 12 Dec 2026, 02:22
+
+````text
+Every check passed over HTTP and both commits are made; nothing is pushed. The Home intro paragraph wraps exactly as in the prototype once the fonts are loaded.
+
+```
+2fd6ed5 docs: README photo note
+bf9df81 feat: add profile photo with blob backdrop
+51a1dd1 docs: update README for full chat log and project descriptions
+```
+`git status`: `## main...origin/main [ahead 2]`, working tree clean. `CLAUDE.md`, `prototypes/` and `milestone1-gallery.html` were not staged.
+
+**Verification results** (Python's local server on 127.0.0.1 and headless Chrome 158, both stopped afterwards):
+
+| Check | Result |
+|---|---|
+| 4 pages × 320/375/768/1280 × light/dark (32 loads) | No horizontal scroll on any of them. |
+| Console and network | No errors, warnings or failed requests anywhere. The profile 404 is gone. |
+| Photo | On Home and About at every width, `profile.webp` loads at 586×900 with alt "Nurlan Aslanzade", fully on screen. On About the chin isn't cut off. |
+| Descent path | At every width the path ends inside the blob and enters it at its lower-left edge, where the photo is fully transparent. It never crosses the face. |
+| Home intro paragraph | Same line breaks as the prototype at all 4 widths (3 lines at 1280 and 768, 4 at 375, 5 at 320), checked with both fonts loaded. The narrower wrap I saw last time was the font loading late over `file://`. |
+| Keyboard | All 4 pages, both themes: Tab reaches every focusable element (25/17/23/22 stops), the skip link comes first, the focus ring shows on every stop, and nothing in the photo takes focus. |
+| No JavaScript | The photo shows and the layout holds on Home and About at 375 and 1280, with no errors. As before, the page shows the light theme when JavaScript is off. |
+| Reduced motion | No running animations, the descent path is drawn at once, and the photo has no entrance animation. |
+| Page transitions | Home→About, About→Home, Home→Projects and Projects→Résumé all run the crossfade. With reduced motion they are off, as intended. |
+| Blob contrast (graphics need 3:1) | Light: #B8700E on #F4F7FB is 3.64:1. Dark: #F2B950 on #0A1428 is 10.35:1. No tint change needed. |
+| `git diff --check` | Pass |
+
+The first full run reported 4 failures, all from my own test, not the site. I had checked where the path meets the blob against the image's bounding box, which includes the transparent margins around the head. The screenshots and a pixel sample showed amber there, not face, so I changed the check to read the photo's real transparency at that point. The full rerun passed.
+
+The verification script is `prototypes/tools/photo_verify.py` (uses ports 8774 and 9343), and its screenshots and `results.json` are in `prototypes/photo/verify/`. Both are in the ignored `prototypes/` folder.
+
+Next on your list are pushing, the final text review, regenerating the chat log, the live check and submission.
+````
+
+#### Nurlan Aslanzade · 12 Dec 2026, 02:38
+
+````text
+1. Grep all tracked site files (html, js, game/src) for "Résumé"/"résumé" (with accent). Report hits; visible UI must use plain "Resume". Do not change docs/ai-chat-full.md.
+2. PUSH authorized: git push origin main. Then live check with cache-busting after Pages rebuilds: 4 pages 200, profile.webp 200, photo visible on Home and About, console clean.
+3. For my final text review: write prototypes/text-review.md listing EVERY visible sentence/heading/label on index.html, about.html, projects.html and the CV on resume-game.html (not the game), grouped by page and section, numbered, plain text. No changes to the site.
+Report, then stop.
+````
+
+#### Claude · 12 Dec 2026, 02:39
+
+````text
+The `gh` command isn't available, so I'll check the live site directly. Once the rebuild is done, the live `index.html` will contain `profile.webp`.
+````
+
+#### Claude · 12 Dec 2026, 02:39
+
+````text
+Pages hasn't rebuilt yet. I'll wait for it with a bounded poll (up to 10 minutes) while I write the text review.
+````
+
+#### Claude · 12 Dec 2026, 02:39
+
+````text
+While that runs, I'll start the text review. First I need to know which text is in the HTML and which is added by JavaScript:
+````
+
+#### Claude · 12 Dec 2026, 02:40
+
+````text
+Python's isolated mode ignores `PYTHONIOENCODING`, so I'll write the review file directly from the JSON instead of printing to the console.
+````
+
+#### Claude · 12 Dec 2026, 02:41
+
+````text
+Both confirmed. I'll fix the extractor: screen-reader-only text moves to the "Not on screen" list, `aside` elements are included, and the CV region gets a clear name.
+````
+
+#### Claude · 12 Dec 2026, 02:41
+
+````text
+The text review is finished. Last step is the live check in a real browser, with the cache disabled and a cache-busting query on every page URL:
+````
+
+#### Claude · 12 Dec 2026, 02:43
+
+````text
+Quick look at one live screenshot, then the final Git state:
+````
+
+#### Claude · 12 Dec 2026, 02:43
+
+````text
+The push is done and the live site passes every check. The visible site never uses "Résumé" with accents, and the text review file is written.
+
+**1. Accented "Résumé" in tracked site files** (HTML, JS, CSS, `game/src`; `docs/` not searched)
+- No visible text uses it. Every visible label says "Resume", and `game/src` has no matches.
+- The only two matches are code comments that no one sees: [assets/css/motion.css:7](assets/css/motion.css#L7) ("The résumé game…") and [assets/js/core/contour.js:9](assets/js/core/contour.js#L9) ("Nothing here touches the résumé game."). I left them as they are.
+
+**2. Push and live check**
+- `git push origin main` sent `51a1dd1..2fd6ed5`. Pages was serving the new build about 30 seconds later.
+- I ran the check in a fresh headless Chrome with the browser cache disabled and a `?v=` query on every page. It covered the 4 pages at 1280 and 375, light and dark: 48 checks, all passed.
+  - All 4 pages return 200, and `profile.webp` returns 200.
+  - On Home and About the photo loads (586×900), is fully visible on screen with the blob in the right colour for each theme, and has alt text "Nurlan Aslanzade".
+  - The console is clean on every page, with no errors, warnings or failed requests.
+  - The deployed `components.css` contains the blob rules.
+- The live screenshots are in `prototypes/photo/live/`.
+
+`git status`: `## main...origin/main`, so up to date with GitHub, working tree clean.
+
+**3. Text review: [prototypes/text-review.md](prototypes/text-review.md)**
+- It lists everything shown on screen on Home, About, Projects and the CV view of Resume, but not the game. Items are grouped by page and section and numbered per page, so you can cite one as, say, "About 12".
+- I took the text from the rendered pages rather than the HTML source, so it is exactly what a visitor sees and in reading order. The 375px layout shows the same text.
+- Text that isn't shown on screen is listed separately at the end of each page: tab title, skip link, alt texts, screen-reader labels, and the "(opens in a new tab)" notes.
+- Nothing on the site was changed.
+
+Things you may want to look at during the review:
+- **Projects 11** still says "How does **hardware works**? Construction of NOT, AND, OR & XOR gates". That is the official assignment title, and Home and the CV use "How does hardware work?". It's your call whether to keep the official wording there.
+- **Footer** shows "© 2026"; the year is filled in from the visitor's clock.
+
+The new helper scripts (`photo_live.py`, `text_extract.py`) are in `prototypes/tools/`, which Git ignores.
+
+Remaining on your list: the final text review (yours), regenerating the chat log, and submission.
+````
+
+<a id="claude-8"></a>
+
+### Session 8: final update of this file and submission checks
+
+*Source: Claude Code transcript `326feafc`. 12 Dec 2026, 12:44 to 12 Dec 2026, 12:48. 1 messages from Nurlan Aslanzade, 7 from Claude. Still in progress when this file was built; it stops partway through the session.*
+
+#### Nurlan Aslanzade · 12 Dec 2026, 12:44
+
+````text
+Final steps before submission:
+1. Regenerate docs/ai-chat-full.md with prototypes/tools/build_chat_log.pl so it includes ALL Claude Code sessions on this computer (including this one up to now). Write to a temp file first, compare with the committed version (only additions expected), then replace. Re-run all checks: message counts vs sources, no emails, no tokens/keys, no "C:\Users", no unclosed fences.
+2. Commit "docs: update full AI chat log" and push.
+3. Final live check (cache-busted): 4 pages + game load, console clean, GitHub icon opens the repo, docs/ai-chat-full.md returns 200.
+Report the three submission items (site URL, repo URL, chat file path + size), then stop.
+````
+
+#### Claude · 12 Dec 2026, 12:44
+
+````text
+I'll start by finding the project and the log builder script.
+````
+
+#### Claude · 12 Dec 2026, 12:44
+
+````text
+The script lists sessions by hand, so I'll check which Claude Code transcripts exist on this computer now.
+````
+
+#### Claude · 12 Dec 2026, 12:45
+
+````text
+Three transcripts here: aa25bfc6 (Session 6), d2b02bb3 (a later session) and 326feafc (this one). Sessions 1–5 come from copied exports, so I need the script's original inputs.
+````
+
+#### Claude · 12 Dec 2026, 12:45
+
+````text
+The builder was previously run against a backup folder with a snapshot of Session 6. Let me confirm those inputs still exist and see what session d2b02bb3 covered.
+````
+
+#### Claude · 12 Dec 2026, 12:46
+
+````text
+Now I'll build to a temp file and compare it with the committed version.
+````
+
+#### Claude · 12 Dec 2026, 12:48
+
+````text
+The build is slow (its email scan rescans each message repeatedly), so I'll wait for it to finish.
+````
+
+#### Claude · 12 Dec 2026, 12:48
+
+````text
+I'm still building the log. It's running in the background and I'll pick up when it finishes. So far I've added Session 7 (d2b02bb3) and Session 8 (this one) to the builder script. I've also stopped it cutting off Session 6 at the last user message, since that session is finished now.
 ````
